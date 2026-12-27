@@ -1,0 +1,23 @@
+name: update-playlist
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build playlist
+        run: |
+          timeout 30 python3 update_live_source.py || true
+          ls -la *.m3u
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add live.m3u telecom.m3u net.m3u cache-source.m3u || true
+          git diff --cached --quiet || git commit -m "update playlist $(date -u +%F_%T)"
+          git push
