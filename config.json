@@ -1,0 +1,40 @@
+{
+ "source_url": "https://raw.githubusercontent.com/sggc/SDU-IPTV-PRO/main/SDT-Unicast.m3u",
+ "extra_channels": [
+  {
+   "name": "上海五星体育",
+   "group": "体育",
+   "url": "http://103.185.249.69:50001/TVOD/5000000010000017540/bestzb/index.m3u8"
+  },
+  {
+   "name": "上海五星体育2",
+   "group": "体育",
+   "url": "http://108.181.20.197/livehttpplay?channel_id=20060"
+  }
+ ],
+ "port": 8080,
+ "refresh_hours": 6,
+ "min_channels": 20,
+ "extra_sources": [
+  {
+   "name": "vbskycn网络频道",
+   "url": "https://live.zbds.top/tv/iptv4.m3u",
+   "groups": [
+    "电影频道",
+    "纪录频道",
+    "儿童频道",
+    "音乐频道",
+    "解说频道"
+   ]
+  },
+  {
+   "name": "YanG咪咕游戏轮播",
+   "url": "https://raw.githubusercontent.com/YanG-1989/m3u/main/Gather.m3u",
+   "groups": [
+    "咪咕",
+    "游戏",
+    "影视"
+   ]
+  }
+ ]
+}
